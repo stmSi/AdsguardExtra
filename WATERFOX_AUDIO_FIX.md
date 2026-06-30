@@ -5,16 +5,18 @@ audio overlap reported in [AdguardTeam/AdGuardExtra#659](https://github.com/Adgu
 
 ## Download
 
-[Download AdGuard Extra 1.1.38 for Waterfox](build/adguard-extra-1.1.38-waterfox-audio-fix.xpi)
+[Download AdGuard Extra 1.1.39 for Waterfox](build/adguard-extra-1.1.39-waterfox-audio-fix.xpi)
 
-SHA-256: `ba3860c5562253b1a225f6b728f384b66e658e34be96f65dc0e45c6ee9fdc02f`
+SHA-256: `793d32bc246e1b02a159e75ea1d18c4f9498ccf64187bde87f88c54f6ae335b6`
 
 AdGuard Extra swaps the Twitch media playlist while an ad is active. Firefox can
 retain media data from both playlist timelines, which produces old and live
-audio at the same time. Version 1.1.38 hard-resets Twitch's media element and
-media-player instance when the backup stream begins and again when the ad ends,
-with a guard against reset loops. It does not reload the page, because a page
-reload creates a new Twitch playback session and can trigger another ad cycle.
+audio at the same time. Version 1.1.39 seeks the existing media element to its
+live buffered edge when the backup stream begins and again when the ad ends.
+It does not recreate the player or reload the page, because either action can
+create another Twitch playback/ad cycle. Backup playlists are accepted only
+when they contain the current resolution, preventing 1080p from silently
+falling back to 360p or 160p.
 
 Build:
 

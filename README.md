@@ -4,11 +4,11 @@ AdGuard Extra is a userscript (or a browser extension) that is supposed to fight
 
 ## Waterfox Twitch audio fix
 
-This fork provides a Waterfox-specific `1.1.38` build that hard-resets the
-Twitch media player at ad-stream transitions to prevent old and live audio from
-playing together.
+This fork provides a Waterfox-specific `1.1.39` build that flushes the existing
+Twitch media decoder at ad-stream transitions to prevent old and live audio
+from playing together. It also rejects lower-resolution backup playlists.
 
-**[Download AdGuard Extra 1.1.38 for Waterfox](build/adguard-extra-1.1.38-waterfox-audio-fix.xpi)**
+**[Download AdGuard Extra 1.1.39 for Waterfox](build/adguard-extra-1.1.39-waterfox-audio-fix.xpi)**
 
 See [WATERFOX_AUDIO_FIX.md](WATERFOX_AUDIO_FIX.md) for build, installation, and
 security details.

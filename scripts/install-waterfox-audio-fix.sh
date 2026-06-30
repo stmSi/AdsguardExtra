@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-xpi="$repo_root/build/adguard-extra-1.1.38-waterfox-audio-fix.xpi"
+xpi="$repo_root/build/adguard-extra-1.1.39-waterfox-audio-fix.xpi"
 profile=${1:-"$HOME/.waterfox/3t9eyoqa.default-release"}
 extension_id='adguard-extra@adguard.com'
 installed_xpi="$profile/extensions/$extension_id.xpi"

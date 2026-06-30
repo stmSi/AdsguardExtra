@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 patch_file="$repo_root/patches/adguard-extra-1.1.36-waterfox-audio.patch"
 output_dir="$repo_root/build"
-output_xpi="$output_dir/adguard-extra-1.1.38-waterfox-audio-fix.xpi"
+output_xpi="$output_dir/adguard-extra-1.1.39-waterfox-audio-fix.xpi"
 release_url="https://static.adtidy.org/extensions/adguardextra/release/firefox.xpi"
 expected_sha256="1892ea893bb74ba47cdd9d4c94b23e9a98e57e208e77dfa560191f888958fcfc"
 
@@ -33,13 +33,13 @@ find "$unpack_dir" -type f \( -name '*.orig' -o -name '*.rej' \) -delete
 
 node --check "$unpack_dir/userscript.js"
 jq -e '
-    .version == "1.1.38"
+    .version == "1.1.39"
     and .name == "AdGuard Extra (Waterfox audio fix)"
     and (.browser_specific_settings.gecko.update_url | not)
 ' "$unpack_dir/manifest.json" >/dev/null
-rg -q "key: 'ResetPlayerAtAdStart'" "$unpack_dir/userscript.js"
-rg -q "key: 'ResetPlayerAfterAd'" "$unpack_dir/userscript.js"
-rg -q 'isNewMediaPlayerInstance: true' "$unpack_dir/userscript.js"
+rg -q "key: 'FlushPlayerAtAdStart'" "$unpack_dir/userscript.js"
+rg -q "key: 'FlushPlayerAfterAd'" "$unpack_dir/userscript.js"
+rg -q 'return fallbackStreamStr' "$unpack_dir/userscript.js"
 
 temp_xpi="$work_dir/adguard-extra-waterfox-audio-fix.xpi"
 (
