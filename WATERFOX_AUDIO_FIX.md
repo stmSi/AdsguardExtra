@@ -15,7 +15,8 @@ audio at the same time. Version 1.1.39 seeks the existing media element to its
 live buffered edge when the backup stream begins and again when the ad ends.
 It does not recreate the player or reload the page, because either action can
 create another Twitch playback/ad cycle. Backup playlists are accepted only
-when they contain the current resolution, preventing 1080p from silently
+when they contain the current user-selected resolution. This preserves
+`Original` at the channel's actual source resolution instead of silently
 falling back to 360p or 160p.
 
 Build:
